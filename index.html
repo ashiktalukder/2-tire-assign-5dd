@@ -1,13 +1,130 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-  </head>
-  <body>
-    <div id="root"></div>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Cricket Score</title>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f1f1f1;
+    }
+
+    header {
+      background: #009270;
+      color: white;
+      padding: 15px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .nav {
+      background: #007a5e;
+      padding: 10px;
+      color: white;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .match-card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .live {
+      color: red;
+      font-weight: bold;
+    }
+
+    .news-card {
+      background: white;
+      padding: 10px;
+      margin-top: 10px;
+      border-left: 5px solid #009270;
+    }
+
+    button {
+      background: #009270;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+  </style>
+</head>
+<body>
+<div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
+<header>
+  🏏 CricLive
+</header>
+
+<div class="nav">
+  Live Scores | News | Series | Teams
+</div>
+
+<div class="container">
+
+  <h2>🔴 Live Matches</h2>
+  <div id="matches"></div>
+
+  <h2>📰 Latest News</h2>
+  <div class="news-card">India wins thrilling match by 3 wickets.</div>
+  <div class="news-card">Australia announces new T20 squad.</div>
+  <div class="news-card">England defeats Pakistan in last over finish.</div>
+
+</div>
+
+<script>
+  const matches = [
+    {
+      team1: "India",
+      team2: "Australia",
+      score: "145/3",
+      overs: "16.2",
+      status: "Live"
+    },
+    {
+      team1: "England",
+      team2: "Pakistan",
+      score: "210/8",
+      overs: "20.0",
+      status: "Completed"
+    }
+  ];
+
+  const container = document.getElementById("matches");
+
+  function loadMatches() {
+    container.innerHTML = "";
+    matches.forEach(match => {
+      const div = document.createElement("div");
+      div.classList.add("match-card");
+
+      div.innerHTML = `
+        <h3>${match.team1} vs ${match.team2}</h3>
+        <p><strong>Score:</strong> ${match.score}</p>
+        <p><strong>Overs:</strong> ${match.overs}</p>
+        <p class="${match.status === 'Live' ? 'live' : ''}">
+          ${match.status}
+        </p>
+      `;
+
+      container.appendChild(div);
+    });
+  }
+
+  loadMatches();
+</script>
+
+</body>
 </html>
